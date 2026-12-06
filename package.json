@@ -1,0 +1,27 @@
+{
+	"name": "mazerun",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "concurrently -k -n web,room -c blue,yellow \"vite dev\" \"wrangler dev --config wrangler.dev.jsonc --port 3001\"",
+		"build": "vite build && node scripts/postbuild.js",
+		"preview": "npm run build && wrangler dev",
+		"deploy": "npm run build && wrangler deploy",
+		"test": "node --test server/game.test.js",
+		"prepare": "svelte-kit sync || echo ''"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-cloudflare": "^9.0.1",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"concurrently": "^10.1.0",
+		"svelte": "^5.57.3",
+		"vite": "^8.3.8",
+		"wrangler": "^4.171.0"
+	}
+}
